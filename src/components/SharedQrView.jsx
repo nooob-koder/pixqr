@@ -78,7 +78,7 @@ export default function SharedQrView({ slug, onExitToStudio }) {
               <QrCode size={18} />
             </div>
             <div className="brand-title">
-              <h1>QRCraft Studio</h1>
+              <h1>PixQR</h1>
             </div>
           </div>
           <button type="button" className="icon-btn" onClick={onExitToStudio}>

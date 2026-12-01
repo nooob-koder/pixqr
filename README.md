@@ -1,6 +1,8 @@
-# QRCraft Studio
+# PixQR
 
-Designer QR code generator built with **React**, **Vite**, **Supabase**, and **Vercel**.
+Designer QR code studio built with **React**, **Vite**, **Supabase**, and **Vercel**.
+
+Live at [pixqr.vercel.app](https://pixqr.vercel.app).
 
 ## Features
 

@@ -222,7 +222,7 @@ export default function ControlsPanel({
                     type="button"
                     className="pill-btn"
                     style={{ fontSize: '12px', padding: '5px 10px' }}
-                    onClick={() => onUpdateContent({ url: 'https://qrcraft.studio/menu' })}
+                    onClick={() => onUpdateContent({ url: 'https://pixqr.vercel.app/menu' })}
                   >
                     <Sparkles size={12} /> Menu Link
                   </button>

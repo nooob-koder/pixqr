@@ -18,7 +18,7 @@ import { buildQrSvgString, createQrMatrix, svgStringToPngBlob } from './utils/qr
 
 const DEFAULT_CONTENT = {
   type: 'url',
-  url: 'https://qrcraft.studio',
+  url: 'https://pixqr.vercel.app',
   text: '',
   wifiSsid: '',
   wifiPassword: '',
@@ -141,7 +141,7 @@ export default function App() {
       };
     } catch (err) {
       return {
-        matrix: createQrMatrix('https://qrcraft.studio', 'L'),
+        matrix: createQrMatrix('https://pixqr.vercel.app', 'L'),
         error: err?.message || 'Payload exceeds maximum QR code capacity.',
       };
     }
@@ -264,12 +264,12 @@ export default function App() {
 
   const handleDownloadSvg = () => {
     const blob = new Blob([svgString], { type: 'image/svg+xml;charset=utf-8' });
-    triggerBlobDownload(blob, `qrcraft-${content.type}-${Date.now()}.svg`);
+    triggerBlobDownload(blob, `pixqr-${content.type}-${Date.now()}.svg`);
   };
 
   const handleDownloadPng = async () => {
     const blob = await svgStringToPngBlob(svgString, exportSize);
-    triggerBlobDownload(blob, `qrcraft-${content.type}-${exportSize}px.png`);
+    triggerBlobDownload(blob, `pixqr-${content.type}-${exportSize}px.png`);
   };
 
   const handleCopyPng = async () => {
@@ -315,8 +315,8 @@ export default function App() {
               <QrCode size={20} />
             </div>
             <div className="brand-title">
-              <h1>QRCraft Studio</h1>
-              <span className="brand-subtitle">Designer QR Generator</span>
+              <h1>PixQR</h1>
+              <span className="brand-subtitle">Designer QR Studio</span>
             </div>
           </div>
 

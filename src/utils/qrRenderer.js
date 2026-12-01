@@ -4,7 +4,7 @@ import QRCode from 'qrcode';
  * Generates raw QR matrix data from a payload string.
  */
 export function createQrMatrix(payload, errorCorrectionLevel = 'M') {
-  const safePayload = payload && payload.length > 0 ? payload : 'https://qrcraft.studio';
+  const safePayload = payload && payload.length > 0 ? payload : 'https://pixqr.vercel.app';
   const qr = QRCode.create(safePayload, {
     errorCorrectionLevel,
   });

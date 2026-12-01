@@ -1,6 +1,7 @@
 import { createClient } from '@supabase/supabase-js';
 
-const OWNER_STORAGE_KEY = 'qrcraft-owner-id-v1';
+const OWNER_STORAGE_KEY = 'pixqr-owner-id-v1';
+const LEGACY_OWNER_STORAGE_KEY = 'qrcraft-owner-id-v1';
 
 const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
 const supabaseKey = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
@@ -8,14 +9,15 @@ const supabaseKey = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
 function getOrCreateOwnerId() {
   if (typeof window === 'undefined') return 'server-build-owner';
   try {
-    let existing = localStorage.getItem(OWNER_STORAGE_KEY);
+    let existing =
+      localStorage.getItem(OWNER_STORAGE_KEY) || localStorage.getItem(LEGACY_OWNER_STORAGE_KEY);
     if (!existing || existing.length < 8) {
       existing =
         typeof crypto !== 'undefined' && crypto.randomUUID
           ? crypto.randomUUID()
           : `qr_${Date.now()}_${Math.random().toString(36).slice(2, 12)}`;
-      localStorage.setItem(OWNER_STORAGE_KEY, existing);
     }
+    localStorage.setItem(OWNER_STORAGE_KEY, existing);
     return existing;
   } catch {
     return `qr_mem_${Date.now()}`;

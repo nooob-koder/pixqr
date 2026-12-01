@@ -321,7 +321,13 @@ export default function App() {
           </div>
 
           <div className="topbar-actions">
-            <button type="button" className="icon-btn" onClick={handleRandomizeLook}>
+            <button
+              type="button"
+              className="icon-btn"
+              onClick={handleRandomizeLook}
+              title="Surprise Look"
+              aria-label="Surprise Look"
+            >
               <Shuffle size={15} />
               <span>Surprise Look</span>
             </button>
